@@ -1,0 +1,15 @@
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.AssemblyInfoInputs.cache
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.AssemblyInfo.cs
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.csproj.CoreCompileInputs.cache
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.sourcelink.json
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\bin\Debug\net8.0-windows\WinFormsAppBank.exe
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\bin\Debug\net8.0-windows\WinFormsAppBank.deps.json
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\bin\Debug\net8.0-windows\WinFormsAppBank.runtimeconfig.json
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\bin\Debug\net8.0-windows\WinFormsAppBank.dll
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\bin\Debug\net8.0-windows\WinFormsAppBank.pdb
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.dll
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\refint\WinFormsAppBank.dll
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.pdb
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\WinFormsAppBank.genruntimeconfig.cache
+C:\Users\USER\source\repos\WinFormsAppBank\WinFormsAppBank\obj\Debug\net8.0-windows\ref\WinFormsAppBank.dll
