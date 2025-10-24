@@ -1,5 +1,4 @@
-  // Program Entry Point
-    internal static class program
+  static class Program
     {
         [STAThread]
         static void Main()

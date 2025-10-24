@@ -3,44 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\inmemoryaccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\inmemoryaccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\bankingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\bankingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\ibankingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\ibankingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\iaccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\iaccountrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\currentaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\currentaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\account1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\account1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\savingsaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\savingsaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\bank.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\bank.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\currentaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\currentaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|c:\\users\\user\\source\\repos\\winformsappbank\\winformsappbank\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7AE4190-6D3B-7806-974D-592E791BBD0E}|WinFormsAppBank\\WinFormsAppBank.csproj|solutionrelative:winformsappbank\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -50,21 +34,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 17,
+          "SelectedChildIndex": 15,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Program.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\Program.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Program.cs",
-              "RelativeToolTip": "WinFormsAppBank\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T10:41:29.404Z",
-              "IsPinned": true
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
@@ -119,115 +90,82 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Program.cs",
+              "RelativeDocumentMoniker": "WinFormsAppBank\\Program.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Program.cs",
+              "RelativeToolTip": "WinFormsAppBank\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T10:41:29.404Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CurrentAccount.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\CurrentAccount.cs",
+              "RelativeDocumentMoniker": "WinFormsAppBank\\CurrentAccount.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\CurrentAccount.cs",
+              "RelativeToolTip": "WinFormsAppBank\\CurrentAccount.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-24T02:39:21.529Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Account1.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Account1.cs",
+              "RelativeDocumentMoniker": "WinFormsAppBank\\Account1.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Account1.cs",
+              "RelativeToolTip": "WinFormsAppBank\\Account1.cs",
+              "ViewState": "AgIAAB4AAADAzvO+2esFwDoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-24T02:33:38.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SavingsAccount.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\SavingsAccount.cs",
+              "RelativeDocumentMoniker": "WinFormsAppBank\\SavingsAccount.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\SavingsAccount.cs",
+              "RelativeToolTip": "WinFormsAppBank\\SavingsAccount.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T10:45:54.252Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "MainForm.cs",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\MainForm.cs",
               "RelativeDocumentMoniker": "WinFormsAppBank\\MainForm.cs",
               "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\MainForm.cs",
               "RelativeToolTip": "WinFormsAppBank\\MainForm.cs",
-              "ViewState": "AgIAAJsAAAAA+C1bS20awCwAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAPoAAAAAAAAAAAAAADAAAABnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-23T11:45:26.917Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "BankingService.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\BankingService.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\BankingService.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\BankingService.cs",
-              "RelativeToolTip": "WinFormsAppBank\\BankingService.cs",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAAAFoAAAAVAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "Bank.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Bank.cs",
+              "RelativeDocumentMoniker": "WinFormsAppBank\\Bank.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Bank.cs",
+              "RelativeToolTip": "WinFormsAppBank\\Bank.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-23T11:40:15.676Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "IBankingService.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\IBankingService.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\IBankingService.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\IBankingService.cs",
-              "RelativeToolTip": "WinFormsAppBank\\IBankingService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T11:38:30.122Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "InMemoryAccountRepository.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\InMemoryAccountRepository.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\InMemoryAccountRepository.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\InMemoryAccountRepository.cs",
-              "RelativeToolTip": "WinFormsAppBank\\InMemoryAccountRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T10:50:39.902Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "IAccountRepository.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\IAccountRepository.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\IAccountRepository.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\IAccountRepository.cs",
-              "RelativeToolTip": "WinFormsAppBank\\IAccountRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T10:48:49.24Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "CurrentAccount.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\CurrentAccount.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\CurrentAccount.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\CurrentAccount.cs",
-              "RelativeToolTip": "WinFormsAppBank\\CurrentAccount.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T10:45:03.486Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "SavingsAccount.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\SavingsAccount.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\SavingsAccount.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\SavingsAccount.cs",
-              "RelativeToolTip": "WinFormsAppBank\\SavingsAccount.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T10:45:54.252Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Account.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Account.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\Account.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Account.cs",
-              "RelativeToolTip": "WinFormsAppBank\\Account.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAAADoAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T10:40:22.49Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Form1.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Form1.cs",
-              "RelativeDocumentMoniker": "WinFormsAppBank\\Form1.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\WinFormsAppBank\\WinFormsAppBank\\Form1.cs",
-              "RelativeToolTip": "WinFormsAppBank\\Form1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T09:31:58.139Z"
             }
           ]
         }

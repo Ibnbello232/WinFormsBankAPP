@@ -1,20 +1,12 @@
-﻿public class SavingsAccount : Account
+﻿// Derived class for Saving Account
+using BankingApp;
+
+public class SavingAccount : Account
 {
-    public override string AccountType => "Savings";
-    private const decimal MinimumBalance = 100;
-
-    public SavingsAccount(string accountNumber, string accountHolderName, decimal initialBalance = 0)
-        : base(accountNumber, accountHolderName, initialBalance)
+    public SavingAccount(long accountNumber, string accountName, string userName, decimal balance, int pin)
+        : base(accountNumber, accountName, userName, balance, pin, "Saving")
     {
-        if (initialBalance < MinimumBalance)
-            throw new ArgumentException($"Savings account requires minimum balance of {MinimumBalance}");
     }
 
-    public override bool Withdraw(decimal amount)
-    {
-        if (Balance - amount < MinimumBalance)
-            return false;
-
-        return base.Withdraw(amount);
-    }
+    // Can add specific logic for saving accounts, e.g., interest calculation
 }

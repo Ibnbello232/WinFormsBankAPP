@@ -1,24 +1,22 @@
-﻿
+﻿// Derived class for Current Account
+using BankingApp;
 
 public class CurrentAccount : Account
 {
-    public override string AccountType => "Current";
-    public decimal OverdraftLimit { get; set; } = 1000;
+    private const decimal OverdraftLimit = 1000.0m; // Example overdraft limit
 
-    public CurrentAccount(string accountNumber, string accountHolderName, decimal initialBalance = 0)
-        : base(accountNumber, accountHolderName, initialBalance)
+    public CurrentAccount(long accountNumber, string accountName, string userName, decimal balance, int pin )
+        : base(accountNumber, accountName, userName, balance, pin, "Current")
     {
     }
 
-    public override bool Withdraw(decimal amount)
+    public override bool Withdraw(decimal amount, int pin)
     {
-        if (amount <= 0)
-            throw new ArgumentException("Withdrawal amount must be positive");
-
-        if (amount > Balance + OverdraftLimit)
-            return false;
-
-        Balance -= amount;
-        return true;
+        if (Pin == pin && amount > 0 && Balance + OverdraftLimit >= amount)
+        {
+            Balance -= amount;
+            return true;
+        }
+        return false;
     }
 }

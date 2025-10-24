@@ -1,490 +1,251 @@
-﻿
-// Main Form
-using System.ComponentModel;
+﻿using BankingApp;
 
 public partial class MainForm : Form
 {
-    private readonly IBankingService _bankingService;
-    private BindingList<Account> _accountsBindingList;
-
-    // UI Controls
-    private TabControl tabControl1;
-    private TabPage tabCreateAccount;
-    private TabPage tabViewAccounts;
-    private TabPage tabTransactions;
-    private Label label1;
-    private TextBox txtAccountHolder;
-    private Label label2;
-    private ComboBox cmbAccountType;
-    private Label label3;
-    private TextBox txtInitialBalance;
-    private Button btnCreateAccount;
-    private DataGridView dataGridViewAccounts;
-    private Label lblTotalAccounts;
-    private Label label4;
-    private TextBox txtDepositAccount;
-    private Label label5;
-    private TextBox txtDepositAmount;
-    private Button btnDeposit;
-    private Label label6;
-    private TextBox txtWithdrawAccount;
-    private Label label7;
-    private TextBox txtWithdrawAmount;
-    private Button btnWithdraw;
-    private Label label8;
-    private TextBox txtFromAccount;
-    private Label label9;
-    private TextBox txtToAccount;
-    private Label label10;
-    private TextBox txtTransferAmount;
-    private Button btnTransfer;
+    private Bank bank = new Bank();
+    private Account currentAccount;
 
     public MainForm()
     {
-        InitializeComponent();
-        _bankingService = new BankingService.(new InMemoryAccountRepository());
-        InitializeDataGridView();
-        RefreshAccountsList();
+
+    
+        
+
+        //throw new NotImplementedException();
+        ShowMainMenu();
     }
 
-    private void InitializeComponent()
+    private void ShowMainMenu()
     {
-        this.SuspendLayout();
+        this.Text = "F&k Bank LTD";
+        this.Controls.Clear();
 
-        // Main Form
-        this.Text = "Banking System";
-        this.Size = new Size(800, 600);
-        this.StartPosition = FormStartPosition.CenterScreen;
+        Label welcomeLabel = new Label { Text = "Welcome To F&k Bank LTD ", Location = new System.Drawing.Point(10, 10), AutoSize = true , ForeColor = Color.Black};
 
-        // Tab Control
-        tabControl1 = new TabControl();
-        tabControl1.Dock = DockStyle.Fill;
-        tabControl1.Location = new Point(0, 0);
-        tabControl1.Size = new Size(800, 600);
+          
+        Button createButton = new Button { Text = "Create New Account", Location = new System.Drawing.Point(10, 40), Width = 150 };
+        Button loginButton = new Button { Text = "Login Existing Account", Location = new System.Drawing.Point(10, 70), Width = 150 };
+        Button exitButton = new Button { Text = "Exit", Location = new System.Drawing.Point(10, 100), Width = 150 };
 
-        // Create Account Tab
-        tabCreateAccount = new TabPage();
-        tabCreateAccount.Text = "Create Account";
-        tabCreateAccount.Padding = new Padding(10);
 
-        // View Accounts Tab
-        tabViewAccounts = new TabPage();
-        tabViewAccounts.Text = "View Accounts";
-        tabViewAccounts.Padding = new Padding(10);
+        BackgroundImage = Image.FromFile("C:\\Users\\USER\\Downloads\\bank3.jpg");
+        this.BackgroundImageLayout = ImageLayout.Stretch;
 
-        // Transactions Tab
-        tabTransactions = new TabPage();
-        tabTransactions.Text = "Transactions";
-        tabTransactions.Padding = new Padding(10);
+        createButton.Click += (s, e) => ShowCreateAccount();
+        loginButton.Click += (s, e) => ShowLogin();
+        exitButton.Click += (s, e) => Application.Exit();
 
-        // Create Account Controls
-        label1 = new Label();
-        label1.Text = "Account Holder Name:";
-        label1.Location = new Point(20, 20);
-        label1.Size = new Size(150, 20);
-
-        txtAccountHolder = new TextBox();
-        txtAccountHolder.Location = new Point(180, 20);
-        txtAccountHolder.Size = new Size(200, 20);
-
-        label2 = new Label();
-        label2.Text = "Account Type:";
-        label2.Location = new Point(20, 50);
-        label2.Size = new Size(150, 20);
-
-        cmbAccountType = new ComboBox();
-        cmbAccountType.Location = new Point(180, 50);
-        cmbAccountType.Size = new Size(200, 20);
-        cmbAccountType.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbAccountType.Items.AddRange(new object[] { "Savings", "Current" });
-
-        label3 = new Label();
-        label3.Text = "Initial Balance:";
-        label3.Location = new Point(20, 80);
-        label3.Size = new Size(150, 20);
-
-        txtInitialBalance = new TextBox();
-        txtInitialBalance.Location = new Point(180, 80);
-        txtInitialBalance.Size = new Size(200, 20);
-        txtInitialBalance.Text = "0";
-
-        btnCreateAccount = new Button();
-        btnCreateAccount.Text = "Create Account";
-        btnCreateAccount.Location = new Point(180, 110);
-        btnCreateAccount.Size = new Size(100, 30);
-        btnCreateAccount.Click += btnCreateAccount_Click;
-
-        // Add controls to Create Account tab
-        tabCreateAccount.Controls.AddRange(new Control[] {
-                label1, txtAccountHolder, label2, cmbAccountType,
-                label3, txtInitialBalance, btnCreateAccount
-            });
-
-        // View Accounts Controls
-        dataGridViewAccounts = new DataGridView();
-        dataGridViewAccounts.Location = new Point(20, 20);
-        dataGridViewAccounts.Size = new Size(740, 400);
-        dataGridViewAccounts.ReadOnly = true;
-        dataGridViewAccounts.AllowUserToAddRows = false;
-        dataGridViewAccounts.AllowUserToDeleteRows = false;
-        dataGridViewAccounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dataGridViewAccounts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
-        lblTotalAccounts = new Label();
-        lblTotalAccounts.Text = "Total Accounts: 0";
-        lblTotalAccounts.Location = new Point(20, 430);
-        lblTotalAccounts.Size = new Size(200, 20);
-
-        // Add controls to View Accounts tab
-        tabViewAccounts.Controls.AddRange(new Control[] {
-                dataGridViewAccounts, lblTotalAccounts
-            });
-
-        // Transactions Tab Controls - Deposit Section
-        label4 = new Label();
-        label4.Text = "Deposit";
-        label4.Font = new Font("Arial", 10, FontStyle.Bold);
-        label4.Location = new Point(20, 20);
-        label4.Size = new Size(100, 20);
-
-        Label labelDepositAcc = new Label();
-        labelDepositAcc.Text = "Account Number:";
-        labelDepositAcc.Location = new Point(20, 50);
-        labelDepositAcc.Size = new Size(100, 20);
-
-        txtDepositAccount = new TextBox();
-        txtDepositAccount.Location = new Point(130, 50);
-        txtDepositAccount.Size = new Size(150, 20);
-
-        label5 = new Label();
-        label5.Text = "Amount:";
-        label5.Location = new Point(20, 80);
-        label5.Size = new Size(100, 20);
-
-        txtDepositAmount = new TextBox();
-        txtDepositAmount.Location = new Point(130, 80);
-        txtDepositAmount.Size = new Size(150, 20);
-
-        btnDeposit = new Button();
-        btnDeposit.Text = "Deposit";
-        btnDeposit.Location = new Point(130, 110);
-        btnDeposit.Size = new Size(80, 30);
-        btnDeposit.Click += btnDeposit_Click;
-
-        // Withdraw Section
-        label6 = new Label();
-        label6.Text = "Withdraw";
-        label6.Font = new Font("Arial", 10, FontStyle.Bold);
-        label6.Location = new Point(300, 20);
-        label6.Size = new Size(100, 20);
-
-        Label labelWithdrawAcc = new Label();
-        labelWithdrawAcc.Text = "Account Number:";
-        labelWithdrawAcc.Location = new Point(300, 50);
-        labelWithdrawAcc.Size = new Size(100, 20);
-
-        txtWithdrawAccount = new TextBox();
-        txtWithdrawAccount.Location = new Point(410, 50);
-        txtWithdrawAccount.Size = new Size(150, 20);
-
-        label7 = new Label();
-        label7.Text = "Amount:";
-        label7.Location = new Point(300, 80);
-        label7.Size = new Size(100, 20);
-
-        txtWithdrawAmount = new TextBox();
-        txtWithdrawAmount.Location = new Point(410, 80);
-        txtWithdrawAmount.Size = new Size(150, 20);
-
-        btnWithdraw = new Button();
-        btnWithdraw.Text = "Withdraw";
-        btnWithdraw.Location = new Point(410, 110);
-        btnWithdraw.Size = new Size(80, 30);
-        btnWithdraw.Click += btnWithdraw_Click;
-
-        // Transfer Section
-        label8 = new Label();
-        label8.Text = "Transfer";
-        label8.Font = new Font("Arial", 10, FontStyle.Bold);
-        label8.Location = new Point(20, 160);
-        label8.Size = new Size(100, 20);
-
-        Label labelFromAcc = new Label();
-        labelFromAcc.Text = "From Account:";
-        labelFromAcc.Location = new Point(20, 190);
-        labelFromAcc.Size = new Size(100, 20);
-
-        txtFromAccount = new TextBox();
-        txtFromAccount.Location = new Point(130, 190);
-        txtFromAccount.Size = new Size(150, 20);
-
-        label9 = new Label();
-        label9.Text = "To Account:";
-        label9.Location = new Point(20, 220);
-        label9.Size = new Size(100, 20);
-
-        txtToAccount = new TextBox();
-        txtToAccount.Location = new Point(130, 220);
-        txtToAccount.Size = new Size(150, 20);
-
-        label10 = new Label();
-        label10.Text = "Amount:";
-        label10.Location = new Point(20, 250);
-        label10.Size = new Size(100, 20);
-
-        txtTransferAmount = new TextBox();
-        txtTransferAmount.Location = new Point(130, 250);
-        txtTransferAmount.Size = new Size(150, 20);
-
-        btnTransfer = new Button();
-        btnTransfer.Text = "Transfer";
-        btnTransfer.Location = new Point(130, 280);
-        btnTransfer.Size = new Size(80, 30);
-        btnTransfer.Click += btnTransfer_Click;
-
-        // Add controls to Transactions tab
-        tabTransactions.Controls.AddRange(new Control[] {
-                label4, labelDepositAcc, txtDepositAccount, label5, txtDepositAmount, btnDeposit,
-                label6, labelWithdrawAcc, txtWithdrawAccount, label7, txtWithdrawAmount, btnWithdraw,
-                label8, labelFromAcc, txtFromAccount, label9, txtToAccount, label10, txtTransferAmount, btnTransfer
-            });
-
-        // Add tabs to tab control
-        tabControl1.TabPages.AddRange(new TabPage[] {
-                tabCreateAccount, tabViewAccounts, tabTransactions
-            });
-
-        // Add tab control to form
-        this.Controls.Add(tabControl1);
-
-        this.ResumeLayout(false);
+        this.Controls.AddRange(new Control[] { welcomeLabel, createButton, loginButton, exitButton });
     }
 
-    private void InitializeDataGridView()
+    private void ShowCreateAccount()
     {
-        _accountsBindingList = new BindingList<Account>();
-        dataGridViewAccounts.DataSource = _accountsBindingList;
-        dataGridViewAccounts.AutoGenerateColumns = false;
-        dataGridViewAccounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        this.Controls.Clear();
 
-        // Clear existing columns
-        dataGridViewAccounts.Columns.Clear();
+        Label nameLabel = new Label { Text = "Enter Fullname:", Location = new System.Drawing.Point(10, 10) };
+        TextBox nameTextBox = new TextBox { Location = new System.Drawing.Point(10, 30), Width = 200 };
 
-        // Configure columns
-        dataGridViewAccounts.Columns.Add(new DataGridViewTextBoxColumn
+        Label userLabel = new Label { Text = "Enter Username:", Location = new System.Drawing.Point(10, 60) };
+        TextBox userTextBox = new TextBox { Location = new System.Drawing.Point(10, 80), Width = 200 };
+
+        Label pinLabel = new Label { Text = "Enter Pin:", Location = new System.Drawing.Point(10, 110) };
+        TextBox pinTextBox = new TextBox { Location = new System.Drawing.Point(10, 130), Width = 200, PasswordChar = '*' };
+
+        Label typeLabel = new Label { Text = "Account Type:", Location = new System.Drawing.Point(10, 160) };
+        ComboBox typeComboBox = new ComboBox { Location = new System.Drawing.Point(10, 180), Width = 200 };
+        typeComboBox.Items.AddRange(new string[] { "Saving", "Current" });
+        typeComboBox.SelectedIndex = 0;
+
+        Button createBtn = new Button { Text = "Create Account", Location = new System.Drawing.Point(10, 210) };
+        Button backBtn = new Button { Text = "Back to Menu", Location = new System.Drawing.Point(120, 210) };
+
+        createBtn.Click += (s, e) =>
         {
-            DataPropertyName = "AccountNumber",
-            HeaderText = "Account Number",
-            Name = "colAccountNumber",
-            ReadOnly = true
-        });
-
-        dataGridViewAccounts.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = "AccountHolderName",
-            HeaderText = "Account Holder",
-            Name = "colAccountHolder",
-            ReadOnly = true
-        });
-
-        dataGridViewAccounts.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = "AccountType",
-            HeaderText = "Account Type",
-            Name = "colAccountType",
-            ReadOnly = true
-        });
-
-        dataGridViewAccounts.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = "Balance",
-            HeaderText = "Balance",
-            Name = "colBalance",
-            ReadOnly = true,
-            DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" }
-        });
-
-        dataGridViewAccounts.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = "CreatedDate",
-            HeaderText = "Created Date",
-            Name = "colCreatedDate",
-            ReadOnly = true,
-            DefaultCellStyle = new DataGridViewCellStyle { Format = "yyyy-MM-dd" }
-        });
-    }
-
-    private void RefreshAccountsList()
-    {
-        _accountsBindingList.Clear();
-        foreach (var account in _bankingService.GetAllAccounts())
-        {
-            _accountsBindingList.Add(account);
-        }
-        lblTotalAccounts.Text = $"Total Accounts: {_accountsBindingList.Count}";
-    }
-
-    private void btnCreateAccount_Click(object sender, EventArgs e)
-    {
-        try
-        {
-            string accountHolderName = txtAccountHolder.Text.Trim();
-            string accountType = cmbAccountType.SelectedItem?.ToString();
-            decimal initialBalance;
-
-            if (string.IsNullOrWhiteSpace(accountHolderName))
+            string accountName = nameTextBox.Text;
+            string userName = userTextBox.Text;
+            if (int.TryParse(pinTextBox.Text, out int pin) && !string.IsNullOrEmpty(accountName) && !string.IsNullOrEmpty(userName))
             {
-                MessageBox.Show("Please enter account holder name.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(accountType))
-            {
-                MessageBox.Show("Please select account type.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!decimal.TryParse(txtInitialBalance.Text, out initialBalance) || initialBalance < 0)
-            {
-                MessageBox.Show("Please enter a valid initial balance.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            var account = _bankingService.CreateAccount(accountHolderName, accountType, initialBalance);
-
-            MessageBox.Show($"Account created successfully!\nAccount Number: {account.AccountNumber}",
-                "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            ClearCreateAccountForm();
-            RefreshAccountsList();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Error creating account: {ex.Message}", "Error",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private void btnDeposit_Click(object sender, EventArgs e)
-    {
-        PerformTransaction("deposit");
-    }
-
-    private void btnWithdraw_Click(object sender, EventArgs e)
-    {
-        PerformTransaction("withdraw");
-    }
-
-    private void btnTransfer_Click(object sender, EventArgs e)
-    {
-        try
-        {
-            string fromAccount = txtFromAccount.Text.Trim();
-            string toAccount = txtToAccount.Text.Trim();
-            decimal amount;
-
-            if (string.IsNullOrWhiteSpace(fromAccount) || string.IsNullOrWhiteSpace(toAccount))
-            {
-                MessageBox.Show("Please enter both account numbers.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!decimal.TryParse(txtTransferAmount.Text, out amount) || amount <= 0)
-            {
-                MessageBox.Show("Please enter a valid transfer amount.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (_bankingService.Transfer(fromAccount, toAccount, amount))
-            {
-                MessageBox.Show("Transfer completed successfully!", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearTransactionForms();
-                RefreshAccountsList();
+                Account newAccount = bank.CreateAccount(accountName, userName, pin, typeComboBox.SelectedItem.ToString());
+                MessageBox.Show($"Account Created!\nAccount Number: {newAccount.AccountNumber}");
+                ShowMainMenu();
             }
             else
             {
-                MessageBox.Show("Transfer failed. Please check account balances.", "Transfer Failed",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Invalid input. Please try again.");
             }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Error during transfer: {ex.Message}", "Error",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
+        };
+
+        backBtn.Click += (s, e) => ShowMainMenu();
+
+        this.Controls.AddRange(new Control[] { nameLabel, nameTextBox, userLabel, userTextBox, pinLabel, pinTextBox, typeLabel, typeComboBox, createBtn, backBtn });
     }
 
-    private void PerformTransaction(string transactionType)
+    private void ShowLogin()
     {
-        try
+        this.Controls.Clear();
+
+        Label userLabel = new Label { Text = "Enter Username:", Location = new System.Drawing.Point(10, 10) };
+        TextBox userTextBox = new TextBox { Location = new System.Drawing.Point(10, 30), Width = 200 };
+
+        Label pinLabel = new Label { Text = "Enter PIN", Location = new System.Drawing.Point(10, 10) };
+        TextBox accountTextBox = new TextBox { Location = new System.Drawing.Point(10, 30), Width = 200 };
+
+        Button enterBtn = new Button { Text = "Enter", Location = new System.Drawing.Point(10, 60) };
+
+        Button loginBtn = new Button { Text = "Login", Location = new System.Drawing.Point(10, 60) };
+        Button backBtn = new Button { Text = "Back to Menu", Location = new System.Drawing.Point(120, 60) };
+
+        loginBtn.Click += (s, e) =>
         {
-            string accountNumber = transactionType == "deposit" ?
-                txtDepositAccount.Text.Trim() : txtWithdrawAccount.Text.Trim();
-
-            string amountText = transactionType == "deposit" ?
-                txtDepositAmount.Text : txtWithdrawAmount.Text;
-
-            decimal amount;
-
-            if (string.IsNullOrWhiteSpace(accountNumber))
+            string userName = userTextBox.Text;
+            string accountNumber = userTextBox.Text;
+            string pin = userTextBox.Text;
+            currentAccount = bank.Login(userName);
+            if (currentAccount != null)
             {
-                MessageBox.Show("Please enter account number.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!decimal.TryParse(amountText, out amount) || amount <= 0)
-            {
-                MessageBox.Show("Please enter a valid amount.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            bool success = transactionType == "deposit" ?
-                _bankingService.Deposit(accountNumber, amount) :
-                _bankingService.Withdraw(accountNumber, amount);
-
-            if (success)
-            {
-                MessageBox.Show($"{transactionType.ToUpper()} completed successfully!", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearTransactionForms();
-                RefreshAccountsList();
+                ShowAccountMenu();
             }
             else
             {
-                MessageBox.Show($"{transactionType.ToUpper()} failed. Please check account balance.",
-                    "Transaction Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Account not found. Please create an account first.");
+                ShowMainMenu();
             }
-        }
-        catch (Exception ex)
+        };
+
+        backBtn.Click += (s, e) => ShowMainMenu();
+
+        this.Controls.AddRange(new Control[] { userLabel, userTextBox, loginBtn, backBtn });
+    }
+
+    private void ShowAccountMenu()
+    {
+        this.Controls.Clear();
+
+        Label welcomeLabel = new Label { Text = $"Welcome {currentAccount.AccountName}\nBalance: {currentAccount.GetBalance():C}", Location = new System.Drawing.Point(10, 10), AutoSize = true };
+
+        Button checkBalanceBtn = new Button { Text = "Check Balance", Location = new System.Drawing.Point(10, 60), Width = 150 };
+        Button depositBtn = new Button { Text = "Deposit Money", Location = new System.Drawing.Point(10, 90), Width = 150 };
+        Button withdrawBtn = new Button { Text = "Withdraw Money", Location = new System.Drawing.Point(10, 120), Width = 150 };
+        Button transferBtn = new Button { Text = "Transfer Money", Location = new System.Drawing.Point(10, 150), Width = 150 };
+        Button logoutBtn = new Button { Text = "Logout", Location = new System.Drawing.Point(10, 180), Width = 150 };
+
+
+        checkBalanceBtn.Click += (s, e) => MessageBox.Show($"Balance: {currentAccount.GetBalance():C}");
+        depositBtn.Click += (s, e) => ShowDeposit();
+        withdrawBtn.Click += (s, e) => ShowWithdraw();
+        transferBtn.Click += (s, e) => ShowTransfer();
+        logoutBtn.Click += (s, e) => ShowMainMenu();
+
+        this.Controls.AddRange(new Control[] { welcomeLabel, checkBalanceBtn, depositBtn, withdrawBtn, transferBtn, logoutBtn });
+    }
+
+    private void ShowDeposit()
+    {
+        this.Controls.Clear();
+
+        Label amountLabel = new Label { Text = "Enter amount to deposit:", Location = new System.Drawing.Point(10, 10) };
+        TextBox amountTextBox = new TextBox { Location = new System.Drawing.Point(10, 30), Width = 200 };
+
+        Button depositBtn = new Button { Text = "Deposit", Location = new System.Drawing.Point(10, 60) };
+        Button backBtn = new Button { Text = "Back", Location = new System.Drawing.Point(120, 60) };
+
+        depositBtn.Click += (s, e) =>
         {
-            MessageBox.Show($"Error during {transactionType}: {ex.Message}", "Error",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
+            if (decimal.TryParse(amountTextBox.Text, out decimal amount))
+            {
+                currentAccount.Deposit(amount);
+                MessageBox.Show("Deposit successful!");
+                ShowAccountMenu();
+            }
+            else
+            {
+                MessageBox.Show("Invalid amount.");
+            }
+        };
+
+        backBtn.Click += (s, e) => ShowAccountMenu();
+
+        this.Controls.AddRange(new Control[] { amountLabel, amountTextBox, depositBtn, backBtn });
     }
 
-    private void ClearCreateAccountForm()
+    private void ShowWithdraw()
     {
-        txtAccountHolder.Clear();
-        cmbAccountType.SelectedIndex = -1;
-        txtInitialBalance.Text = "0";
+        this.Controls.Clear();
+
+        Label amountLabel = new Label { Text = "Enter amount to withdraw:", Location = new System.Drawing.Point(10, 10) };
+        TextBox amountTextBox = new TextBox { Location = new System.Drawing.Point(10, 30), Width = 200 };
+
+        Label pinLabel = new Label { Text = "Enter Pin:", Location = new System.Drawing.Point(10, 60) };
+        TextBox pinTextBox = new TextBox { Location = new System.Drawing.Point(10, 80), Width = 200, PasswordChar = '*' };
+
+        Button withdrawBtn = new Button { Text = "Withdraw", Location = new System.Drawing.Point(10, 110) };
+        Button backBtn = new Button { Text = "Back", Location = new System.Drawing.Point(120, 110) };
+
+        withdrawBtn.Click += (s, e) =>
+        {
+            if (decimal.TryParse(amountTextBox.Text, out decimal amount) && int.TryParse(pinTextBox.Text, out int pin))
+            {
+                if (currentAccount.Withdraw(amount, pin))
+                {
+                    MessageBox.Show("Withdrawal successful!");
+                }
+                else
+                {
+                    MessageBox.Show("Insufficient funds or invalid pin.");
+                }
+                ShowAccountMenu();
+            }
+            else
+            {
+                MessageBox.Show("Invalid input.");
+            }
+        };
+
+        backBtn.Click += (s, e) => ShowAccountMenu();
+
+        this.Controls.AddRange(new Control[] { amountLabel, amountTextBox, pinLabel, pinTextBox, withdrawBtn, backBtn });
     }
 
-    private void ClearTransactionForms()
+    private void ShowTransfer()
     {
-        txtDepositAccount.Clear();
-        txtDepositAmount.Clear();
-        txtWithdrawAccount.Clear();
-        txtWithdrawAmount.Clear();
-        txtFromAccount.Clear();
-        txtToAccount.Clear();
-        txtTransferAmount.Clear();
+        this.Controls.Clear();
+
+        Label recipientLabel = new Label { Text = "Enter recipient Username:", Location = new System.Drawing.Point(10, 10) };
+        TextBox recipientTextBox = new TextBox { Location = new System.Drawing.Point(10, 30), Width = 200 };
+
+        Label amountLabel = new Label { Text = "Enter amount to transfer:", Location = new System.Drawing.Point(10, 60) };
+        TextBox amountTextBox = new TextBox { Location = new System.Drawing.Point(10, 80), Width = 200 };
+
+        Label pinLabel = new Label { Text = "Enter Pin:", Location = new System.Drawing.Point(10, 110) };
+        TextBox pinTextBox = new TextBox { Location = new System.Drawing.Point(10, 130), Width = 200, PasswordChar = '*' };
+
+        Button transferBtn = new Button { Text = "Transfer", Location = new System.Drawing.Point(10, 160) };
+        Button backBtn = new Button { Text = "Back", Location = new System.Drawing.Point(120, 160) };
+
+        transferBtn.Click += (s, e) =>
+        {
+            string recipientUserName = recipientTextBox.Text;
+            Account recipient = bank.FindAccount(recipientUserName);
+            if (recipient != null && recipient != currentAccount && decimal.TryParse(amountTextBox.Text, out decimal amount) && int.TryParse(pinTextBox.Text, out int pin))
+            {
+                if (currentAccount.Transfer(recipient, amount, pin))
+                {
+                    MessageBox.Show("Transfer successful!");
+                }
+                else
+                {
+                    MessageBox.Show("Transfer failed. Check balance or pin.");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Invalid recipient or input. Cannot transfer to yourself.");
+            }
+            ShowAccountMenu();
+        };
+
+        backBtn.Click += (s, e) => ShowAccountMenu();
+
+        this.Controls.AddRange(new Control[] { recipientLabel, recipientTextBox, amountLabel, amountTextBox, pinLabel, pinTextBox, transferBtn, backBtn });
     }
 }
